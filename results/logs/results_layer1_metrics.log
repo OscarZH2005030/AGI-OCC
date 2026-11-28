@@ -1,0 +1,100 @@
+seed 0: train transitions=56206, test=2661
+  [dec seed0] ep20 mse=0.00171 oas=0.0000
+  [dec seed0] ep40 mse=0.00162 oas=0.0000
+  [dec seed0] ep60 mse=0.00159 oas=0.0000
+  dec        gap_zero=0.0000 gap_zero_c=0.0000 gap_az=0.0000 gap_ad=0.0000 gap_ad_c=0.0000 test_mse=0.0017 cf_hp_mse=0.0034 regret=0.0450 top1=0.9567 out_ratio_ad=0.0000 out_corr_ad=nan out_ratio_sa=0.0000 out_corr_sa=nan drift_1=0.0017 drift_2=0.0040 drift_3=0.0064 drift_4=0.0088 drift_5=0.0112
+  [cen seed0] ep20 mse=0.00099 oas=0.0000
+  [cen seed0] ep40 mse=0.00085 oas=0.0000
+  [cen seed0] ep60 mse=0.00076 oas=0.0000
+  cen        gap_zero=0.0052 gap_zero_c=0.1159 gap_az=0.0055 gap_ad=0.0080 gap_ad_c=0.1516 test_mse=0.0010 cf_hp_mse=0.0032 regret=0.0267 top1=0.9767 out_ratio_ad=0.8851 out_corr_ad=0.6134 out_ratio_sa=0.9841 out_corr_sa=0.6237 drift_1=0.0010 drift_2=0.0023 drift_3=0.0038 drift_4=0.0052 drift_5=0.0068
+  [occ seed0] ep20 mse=0.00109 oas=0.0000
+  [occ seed0] ep40 mse=0.00093 oas=0.0000
+  [occ seed0] ep60 mse=0.00085 oas=0.0000
+  occ        gap_zero=0.4571 gap_zero_c=1.6772 gap_az=0.4602 gap_ad=0.0459 gap_ad_c=0.5077 test_mse=0.0012 cf_hp_mse=0.0032 regret=0.0200 top1=0.9800 out_ratio_ad=0.8762 out_corr_ad=0.5786 out_ratio_sa=0.9875 out_corr_sa=0.6211 drift_1=0.0011 drift_2=0.0026 drift_3=0.0043 drift_4=0.0060 drift_5=0.0080
+  [occ_multi seed0] ep20 mse=0.00121 oas=0.0000
+  [occ_multi seed0] ep40 mse=0.00098 oas=0.0000
+  [occ_multi seed0] ep60 mse=0.00091 oas=0.0000
+  occ_multi  gap_zero=0.6135 gap_zero_c=1.4273 gap_az=0.5970 gap_ad=0.6222 gap_ad_c=1.2094 test_mse=0.0012 cf_hp_mse=0.0033 regret=0.0200 top1=0.9800 out_ratio_ad=0.8449 out_corr_ad=0.5346 out_ratio_sa=0.9565 out_corr_sa=0.5844 drift_1=0.0012 drift_2=0.0029 drift_3=0.0047 drift_4=0.0067 drift_5=0.0089
+  (350s)
+seed 1: train transitions=56198, test=2633
+  [dec seed1] ep20 mse=0.00175 oas=0.0000
+  [dec seed1] ep40 mse=0.00168 oas=0.0000
+  [dec seed1] ep60 mse=0.00162 oas=0.0000
+  dec        gap_zero=0.0000 gap_zero_c=0.0000 gap_az=0.0000 gap_ad=0.0000 gap_ad_c=0.0000 test_mse=0.0017 cf_hp_mse=0.0034 regret=0.0300 top1=0.9733 out_ratio_ad=0.0000 out_corr_ad=nan out_ratio_sa=0.0000 out_corr_sa=nan drift_1=0.0017 drift_2=0.0040 drift_3=0.0066 drift_4=0.0093 drift_5=0.0122
+  [cen seed1] ep20 mse=0.00092 oas=0.0000
+  [cen seed1] ep40 mse=0.00078 oas=0.0000
+  [cen seed1] ep60 mse=0.00073 oas=0.0000
+  cen        gap_zero=0.0040 gap_zero_c=0.1000 gap_az=0.0042 gap_ad=0.0065 gap_ad_c=0.1401 test_mse=0.0011 cf_hp_mse=0.0032 regret=0.0167 top1=0.9833 out_ratio_ad=0.8812 out_corr_ad=0.6141 out_ratio_sa=0.9569 out_corr_sa=0.6393 drift_1=0.0010 drift_2=0.0023 drift_3=0.0039 drift_4=0.0056 drift_5=0.0075
+  [occ seed1] ep20 mse=0.00106 oas=0.0000
+  [occ seed1] ep40 mse=0.00089 oas=0.0000
+  [occ seed1] ep60 mse=0.00078 oas=0.0000
+  occ        gap_zero=0.4574 gap_zero_c=1.6610 gap_az=0.4624 gap_ad=0.0504 gap_ad_c=0.6766 test_mse=0.0011 cf_hp_mse=0.0032 regret=0.0167 top1=0.9833 out_ratio_ad=0.8852 out_corr_ad=0.5696 out_ratio_sa=0.9611 out_corr_sa=0.6096 drift_1=0.0010 drift_2=0.0025 drift_3=0.0041 drift_4=0.0059 drift_5=0.0079
+  [occ_multi seed1] ep20 mse=0.00120 oas=0.0000
+  [occ_multi seed1] ep40 mse=0.00093 oas=0.0000
+  [occ_multi seed1] ep60 mse=0.00084 oas=0.0000
+  occ_multi  gap_zero=0.6119 gap_zero_c=1.4088 gap_az=0.6125 gap_ad=0.6368 gap_ad_c=1.2053 test_mse=0.0012 cf_hp_mse=0.0032 regret=0.0467 top1=0.9433 out_ratio_ad=0.8969 out_corr_ad=0.5680 out_ratio_sa=0.9361 out_corr_sa=0.6116 drift_1=0.0011 drift_2=0.0026 drift_3=0.0042 drift_4=0.0061 drift_5=0.0081
+  (346s)
+seed 2: train transitions=56222, test=2625
+  [dec seed2] ep20 mse=0.00172 oas=0.0000
+  [dec seed2] ep40 mse=0.00164 oas=0.0000
+  [dec seed2] ep60 mse=0.00162 oas=0.0000
+  dec        gap_zero=0.0000 gap_zero_c=0.0000 gap_az=0.0000 gap_ad=0.0000 gap_ad_c=0.0000 test_mse=0.0017 cf_hp_mse=0.0035 regret=0.0450 top1=0.9500 out_ratio_ad=0.0000 out_corr_ad=nan out_ratio_sa=0.0000 out_corr_sa=nan drift_1=0.0017 drift_2=0.0040 drift_3=0.0065 drift_4=0.0093 drift_5=0.0121
+  [cen seed2] ep20 mse=0.00098 oas=0.0000
+  [cen seed2] ep40 mse=0.00083 oas=0.0000
+  [cen seed2] ep60 mse=0.00078 oas=0.0000
+  cen        gap_zero=0.0041 gap_zero_c=0.1042 gap_az=0.0048 gap_ad=0.0060 gap_ad_c=0.1320 test_mse=0.0011 cf_hp_mse=0.0032 regret=0.0267 top1=0.9767 out_ratio_ad=0.8515 out_corr_ad=0.5764 out_ratio_sa=0.9310 out_corr_sa=0.6074 drift_1=0.0010 drift_2=0.0024 drift_3=0.0040 drift_4=0.0060 drift_5=0.0080
+  [occ seed2] ep20 mse=0.00105 oas=0.0000
+  [occ seed2] ep40 mse=0.00088 oas=0.0000
+  [occ seed2] ep60 mse=0.00082 oas=0.0000
+  occ        gap_zero=0.4944 gap_zero_c=1.7086 gap_az=0.5058 gap_ad=0.0501 gap_ad_c=0.6035 test_mse=0.0011 cf_hp_mse=0.0032 regret=0.0267 top1=0.9700 out_ratio_ad=0.8741 out_corr_ad=0.5776 out_ratio_sa=0.9871 out_corr_sa=0.5922 drift_1=0.0011 drift_2=0.0025 drift_3=0.0043 drift_4=0.0063 drift_5=0.0087
+  [occ_multi seed2] ep20 mse=0.00123 oas=0.0000
+  [occ_multi seed2] ep40 mse=0.00096 oas=0.0000
+  [occ_multi seed2] ep60 mse=0.00087 oas=0.0000
+  occ_multi  gap_zero=0.6359 gap_zero_c=1.4536 gap_az=0.6288 gap_ad=0.6439 gap_ad_c=1.2396 test_mse=0.0012 cf_hp_mse=0.0032 regret=0.0300 top1=0.9667 out_ratio_ad=0.8644 out_corr_ad=0.5431 out_ratio_sa=0.9564 out_corr_sa=0.5485 drift_1=0.0011 drift_2=0.0026 drift_3=0.0043 drift_4=0.0063 drift_5=0.0084
+  (365s)
+seed 3: train transitions=56355, test=2632
+  [dec seed3] ep20 mse=0.00175 oas=0.0000
+  [dec seed3] ep40 mse=0.00164 oas=0.0000
+  [dec seed3] ep60 mse=0.00159 oas=0.0000
+  dec        gap_zero=0.0000 gap_zero_c=0.0000 gap_az=0.0000 gap_ad=0.0000 gap_ad_c=0.0000 test_mse=0.0018 cf_hp_mse=0.0035 regret=0.0533 top1=0.9567 out_ratio_ad=0.0000 out_corr_ad=nan out_ratio_sa=0.0000 out_corr_sa=nan drift_1=0.0018 drift_2=0.0043 drift_3=0.0072 drift_4=0.0103 drift_5=0.0138
+  [cen seed3] ep20 mse=0.00093 oas=0.0000
+  [cen seed3] ep40 mse=0.00079 oas=0.0000
+  [cen seed3] ep60 mse=0.00072 oas=0.0000
+  cen        gap_zero=0.0040 gap_zero_c=0.1043 gap_az=0.0047 gap_ad=0.0066 gap_ad_c=0.1395 test_mse=0.0011 cf_hp_mse=0.0033 regret=0.0350 top1=0.9600 out_ratio_ad=0.8635 out_corr_ad=0.6033 out_ratio_sa=0.9532 out_corr_sa=0.6389 drift_1=0.0010 drift_2=0.0026 drift_3=0.0044 drift_4=0.0065 drift_5=0.0089
+  [occ seed3] ep20 mse=0.00108 oas=0.0000
+  [occ seed3] ep40 mse=0.00093 oas=0.0000
+  [occ seed3] ep60 mse=0.00082 oas=0.0000
+  occ        gap_zero=0.4640 gap_zero_c=1.7078 gap_az=0.4657 gap_ad=0.0443 gap_ad_c=0.5959 test_mse=0.0012 cf_hp_mse=0.0032 regret=0.0283 top1=0.9733 out_ratio_ad=0.8621 out_corr_ad=0.5601 out_ratio_sa=0.9495 out_corr_sa=0.5993 drift_1=0.0011 drift_2=0.0026 drift_3=0.0045 drift_4=0.0065 drift_5=0.0088
+  [occ_multi seed3] ep20 mse=0.00118 oas=0.0000
+  [occ_multi seed3] ep40 mse=0.00099 oas=0.0000
+  [occ_multi seed3] ep60 mse=0.00090 oas=0.0000
+  occ_multi  gap_zero=0.6677 gap_zero_c=1.4551 gap_az=0.6480 gap_ad=0.6456 gap_ad_c=1.2627 test_mse=0.0012 cf_hp_mse=0.0033 regret=0.0467 top1=0.9500 out_ratio_ad=0.8926 out_corr_ad=0.5126 out_ratio_sa=0.9774 out_corr_sa=0.5977 drift_1=0.0011 drift_2=0.0026 drift_3=0.0044 drift_4=0.0063 drift_5=0.0084
+  (347s)
+seed 4: train transitions=56153, test=2646
+  [dec seed4] ep20 mse=0.00179 oas=0.0000
+  [dec seed4] ep40 mse=0.00171 oas=0.0000
+  [dec seed4] ep60 mse=0.00164 oas=0.0000
+  dec        gap_zero=0.0000 gap_zero_c=-0.0000 gap_az=0.0000 gap_ad=0.0000 gap_ad_c=-0.0000 test_mse=0.0017 cf_hp_mse=0.0035 regret=0.0300 top1=0.9667 out_ratio_ad=0.0000 out_corr_ad=nan out_ratio_sa=0.0000 out_corr_sa=nan drift_1=0.0017 drift_2=0.0042 drift_3=0.0069 drift_4=0.0097 drift_5=0.0127
+  [cen seed4] ep20 mse=0.00101 oas=0.0000
+  [cen seed4] ep40 mse=0.00084 oas=0.0000
+  [cen seed4] ep60 mse=0.00075 oas=0.0000
+  cen        gap_zero=0.0044 gap_zero_c=0.1175 gap_az=0.0053 gap_ad=0.0067 gap_ad_c=0.1325 test_mse=0.0011 cf_hp_mse=0.0032 regret=0.0600 top1=0.9433 out_ratio_ad=0.8466 out_corr_ad=0.5624 out_ratio_sa=0.9522 out_corr_sa=0.6089 drift_1=0.0010 drift_2=0.0026 drift_3=0.0044 drift_4=0.0064 drift_5=0.0085
+  [occ seed4] ep20 mse=0.00107 oas=0.0000
+  [occ seed4] ep40 mse=0.00096 oas=0.0000
+  [occ seed4] ep60 mse=0.00082 oas=0.0000
+  occ        gap_zero=0.4372 gap_zero_c=1.6680 gap_az=0.4386 gap_ad=0.0445 gap_ad_c=0.4462 test_mse=0.0011 cf_hp_mse=0.0031 regret=0.0283 top1=0.9667 out_ratio_ad=0.8610 out_corr_ad=0.5518 out_ratio_sa=0.9566 out_corr_sa=0.5780 drift_1=0.0011 drift_2=0.0026 drift_3=0.0044 drift_4=0.0063 drift_5=0.0085
+  [occ_multi seed4] ep20 mse=0.00125 oas=0.0000
+  [occ_multi seed4] ep40 mse=0.00099 oas=0.0000
+  [occ_multi seed4] ep60 mse=0.00088 oas=0.0000
+  occ_multi  gap_zero=0.6260 gap_zero_c=1.4470 gap_az=0.6099 gap_ad=0.5995 gap_ad_c=1.1904 test_mse=0.0012 cf_hp_mse=0.0034 regret=0.0467 top1=0.9467 out_ratio_ad=0.8583 out_corr_ad=0.5506 out_ratio_sa=0.9713 out_corr_sa=0.6171 drift_1=0.0012 drift_2=0.0029 drift_3=0.0049 drift_4=0.0071 drift_5=0.0095
+  (346s)
+
+=== mean ± std over seeds ===
+C:\Users\ROG\AGI-LAB-RES\experiments\run_layer1.py:87: RuntimeWarning: Mean of empty slice
+  summary[k] = {f: (float(np.nanmean([r[f] for r in rows])), float(np.nanstd([r[f] for r in rows]))) for f in rows[0]}
+C:\Users\ROG\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:2015: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+dec        gap_zero=0.000±0.000  gap_zero_c=0.000±0.000  gap_az=0.000±0.000  gap_ad=0.000±0.000  gap_ad_c=0.000±0.000  test_mse=0.002±0.000  cf_hp_mse=0.003±0.000  regret=0.041±0.009  top1=0.961±0.008  out_ratio_ad=0.000±0.000  out_corr_ad=nan±nan  out_ratio_sa=0.000±0.000  out_corr_sa=nan±nan  drift_1=0.002±0.000  drift_2=0.004±0.000  drift_3=0.007±0.000  drift_4=0.009±0.001  drift_5=0.012±0.001
+cen        gap_zero=0.004±0.000  gap_zero_c=0.108±0.007  gap_az=0.005±0.000  gap_ad=0.007±0.001  gap_ad_c=0.139±0.007  test_mse=0.001±0.000  cf_hp_mse=0.003±0.000  regret=0.033±0.015  top1=0.968±0.015  out_ratio_ad=0.866±0.015  out_corr_ad=0.594±0.021  out_ratio_sa=0.955±0.017  out_corr_sa=0.624±0.014  drift_1=0.001±0.000  drift_2=0.002±0.000  drift_3=0.004±0.000  drift_4=0.006±0.000  drift_5=0.008±0.001
+occ        gap_zero=0.462±0.018  gap_zero_c=1.685±0.020  gap_az=0.467±0.022  gap_ad=0.047±0.003  gap_ad_c=0.566±0.080  test_mse=0.001±0.000  cf_hp_mse=0.003±0.000  regret=0.024±0.005  top1=0.975±0.006  out_ratio_ad=0.872±0.009  out_corr_ad=0.568±0.010  out_ratio_sa=0.968±0.016  out_corr_sa=0.600±0.015  drift_1=0.001±0.000  drift_2=0.003±0.000  drift_3=0.004±0.000  drift_4=0.006±0.000  drift_5=0.008±0.000
+occ_multi  gap_zero=0.631±0.020  gap_zero_c=1.438±0.018  gap_az=0.619±0.018  gap_ad=0.630±0.017  gap_ad_c=1.221±0.026  test_mse=0.001±0.000  cf_hp_mse=0.003±0.000  regret=0.038±0.011  top1=0.957±0.014  out_ratio_ad=0.871±0.020  out_corr_ad=0.542±0.018  out_ratio_sa=0.960±0.014  out_corr_sa=0.592±0.024  drift_1=0.001±0.000  drift_2=0.003±0.000  drift_3=0.005±0.000  drift_4=0.007±0.000  drift_5=0.009±0.000

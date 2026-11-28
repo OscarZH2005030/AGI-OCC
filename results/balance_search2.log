@@ -1,0 +1,4 @@
+HP_W=0.0 MOVER=3 T=30  distinct_BR=3  regret_of_best_single=0.10  single=expander  BR=['ambusher', 'expander', 'expander', 'guard', 'guard']
+HP_W=0.0 MOVER=4 T=30  distinct_BR=3  regret_of_best_single=0.25  single=stealer  BR=['ambusher', 'rusher', 'rusher', 'rusher', 'guard']
+HP_W=0.0 MOVER=5 T=30  distinct_BR=3  regret_of_best_single=0.25  single=stealer  BR=['ambusher', 'rusher', 'rusher', 'rusher', 'guard']
+HP_W=0.0 MOVER=6 T=30  distinct_BR=3  regret_of_best_single=0.13  single=stealer  BR=['stealer', 'rusher', 'rusher', 'rusher', 'guard']

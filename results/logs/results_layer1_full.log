@@ -1,0 +1,61 @@
+seed 0: train transitions=56206, test=2661
+  [dec seed0] ep20 mse=0.00171 oas=0.0000
+  [dec seed0] ep40 mse=0.00162 oas=0.0000
+  [dec seed0] ep60 mse=0.00159 oas=0.0000
+  dec        gap_zero=0.0000 gap_az=0.0000 gap_ad=0.0000 test_mse=0.0017 cf_hp_mse=0.0034 regret=0.0450 top1=0.9567 win=1.0000 draw=0.0000 hp_adv=6.0000
+  [cen seed0] ep20 mse=0.00099 oas=0.0000
+  [cen seed0] ep40 mse=0.00085 oas=0.0000
+  [cen seed0] ep60 mse=0.00076 oas=0.0000
+  cen        gap_zero=0.0052 gap_az=0.0055 gap_ad=0.0080 test_mse=0.0010 cf_hp_mse=0.0032 regret=0.0267 top1=0.9767 win=1.0000 draw=0.0000 hp_adv=6.0000
+  [occ seed0] ep20 mse=0.00109 oas=0.0000
+  [occ seed0] ep40 mse=0.00093 oas=0.0000
+  [occ seed0] ep60 mse=0.00085 oas=0.0000
+  occ        gap_zero=0.4571 gap_az=0.4602 gap_ad=0.0459 test_mse=0.0012 cf_hp_mse=0.0032 regret=0.0200 top1=0.9800 win=1.0000 draw=0.0000 hp_adv=6.0000
+  [occ_multi seed0] ep20 mse=0.00121 oas=0.0000
+  [occ_multi seed0] ep40 mse=0.00098 oas=0.0000
+  [occ_multi seed0] ep60 mse=0.00091 oas=0.0000
+  occ_multi  gap_zero=0.6135 gap_az=0.5970 gap_ad=0.6222 test_mse=0.0012 cf_hp_mse=0.0033 regret=0.0200 top1=0.9800 win=1.0000 draw=0.0000 hp_adv=6.0000
+  random     win=0.455 draw=0.085 hp_adv=-0.54  (372s)
+seed 1: train transitions=56198, test=2633
+  [dec seed1] ep20 mse=0.00175 oas=0.0000
+  [dec seed1] ep40 mse=0.00168 oas=0.0000
+  [dec seed1] ep60 mse=0.00162 oas=0.0000
+  dec        gap_zero=0.0000 gap_az=0.0000 gap_ad=0.0000 test_mse=0.0017 cf_hp_mse=0.0034 regret=0.0300 top1=0.9733 win=1.0000 draw=0.0000 hp_adv=6.0000
+  [cen seed1] ep20 mse=0.00092 oas=0.0000
+  [cen seed1] ep40 mse=0.00078 oas=0.0000
+  [cen seed1] ep60 mse=0.00073 oas=0.0000
+  cen        gap_zero=0.0040 gap_az=0.0042 gap_ad=0.0065 test_mse=0.0011 cf_hp_mse=0.0032 regret=0.0167 top1=0.9833 win=1.0000 draw=0.0000 hp_adv=8.0000
+  [occ seed1] ep20 mse=0.00106 oas=0.0000
+  [occ seed1] ep40 mse=0.00089 oas=0.0000
+  [occ seed1] ep60 mse=0.00078 oas=0.0000
+  occ        gap_zero=0.4574 gap_az=0.4624 gap_ad=0.0504 test_mse=0.0011 cf_hp_mse=0.0032 regret=0.0167 top1=0.9833 win=1.0000 draw=0.0000 hp_adv=6.0000
+  [occ_multi seed1] ep20 mse=0.00120 oas=0.0000
+  [occ_multi seed1] ep40 mse=0.00093 oas=0.0000
+  [occ_multi seed1] ep60 mse=0.00084 oas=0.0000
+  occ_multi  gap_zero=0.6119 gap_az=0.6125 gap_ad=0.6368 test_mse=0.0012 cf_hp_mse=0.0032 regret=0.0467 top1=0.9433 win=1.0000 draw=0.0000 hp_adv=8.0000
+  random     win=0.355 draw=0.090 hp_adv=-1.76  (386s)
+seed 2: train transitions=56222, test=2625
+  [dec seed2] ep20 mse=0.00172 oas=0.0000
+  [dec seed2] ep40 mse=0.00164 oas=0.0000
+  [dec seed2] ep60 mse=0.00162 oas=0.0000
+  dec        gap_zero=0.0000 gap_az=0.0000 gap_ad=0.0000 test_mse=0.0017 cf_hp_mse=0.0035 regret=0.0450 top1=0.9500 win=1.0000 draw=0.0000 hp_adv=6.0000
+  [cen seed2] ep20 mse=0.00098 oas=0.0000
+  [cen seed2] ep40 mse=0.00083 oas=0.0000
+  [cen seed2] ep60 mse=0.00078 oas=0.0000
+  cen        gap_zero=0.0041 gap_az=0.0048 gap_ad=0.0060 test_mse=0.0011 cf_hp_mse=0.0032 regret=0.0267 top1=0.9767 win=1.0000 draw=0.0000 hp_adv=6.0000
+  [occ seed2] ep20 mse=0.00105 oas=0.0000
+  [occ seed2] ep40 mse=0.00088 oas=0.0000
+  [occ seed2] ep60 mse=0.00082 oas=0.0000
+  occ        gap_zero=0.4944 gap_az=0.5058 gap_ad=0.0501 test_mse=0.0011 cf_hp_mse=0.0032 regret=0.0267 top1=0.9700 win=1.0000 draw=0.0000 hp_adv=8.0000
+  [occ_multi seed2] ep20 mse=0.00123 oas=0.0000
+  [occ_multi seed2] ep40 mse=0.00096 oas=0.0000
+  [occ_multi seed2] ep60 mse=0.00087 oas=0.0000
+  occ_multi  gap_zero=0.6359 gap_az=0.6288 gap_ad=0.6439 test_mse=0.0012 cf_hp_mse=0.0032 regret=0.0300 top1=0.9667 win=1.0000 draw=0.0000 hp_adv=6.0000
+  random     win=0.415 draw=0.080 hp_adv=-1.02  (474s)
+
+=== mean ± std over seeds ===
+dec        gap_zero=0.000±0.000  gap_az=0.000±0.000  gap_ad=0.000±0.000  test_mse=0.002±0.000  cf_hp_mse=0.003±0.000  regret=0.040±0.007  top1=0.960±0.010  win=1.000±0.000  draw=0.000±0.000  hp_adv=6.000±0.000
+cen        gap_zero=0.004±0.001  gap_az=0.005±0.001  gap_ad=0.007±0.001  test_mse=0.001±0.000  cf_hp_mse=0.003±0.000  regret=0.023±0.005  top1=0.979±0.003  win=1.000±0.000  draw=0.000±0.000  hp_adv=6.667±0.943
+occ        gap_zero=0.470±0.017  gap_az=0.476±0.021  gap_ad=0.049±0.002  test_mse=0.001±0.000  cf_hp_mse=0.003±0.000  regret=0.021±0.004  top1=0.978±0.006  win=1.000±0.000  draw=0.000±0.000  hp_adv=6.667±0.943
+occ_multi  gap_zero=0.620±0.011  gap_az=0.613±0.013  gap_ad=0.634±0.009  test_mse=0.001±0.000  cf_hp_mse=0.003±0.000  regret=0.032±0.011  top1=0.963±0.015  win=1.000±0.000  draw=0.000±0.000  hp_adv=6.667±0.943
+random     win=0.408±0.041  draw=0.085±0.004  hp_adv=-1.107±0.502

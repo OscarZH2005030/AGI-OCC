@@ -1,0 +1,3 @@
+sim-CEM oracle   mean=+0.52  rusher=+1.00 guard=+0.20 expander=-0.20 stealer=+0.60 ambusher=+1.00  (277s)
+sim-CEM belief   mean=+0.46  rusher=+0.80 guard=+0.00 expander=-0.50 stealer=+1.00 ambusher=+1.00  (279s)
+sim-CEM uniform  mean=+0.48  rusher=+1.00 guard=+0.20 expander=-0.80 stealer=+1.00 ambusher=+1.00  (273s)

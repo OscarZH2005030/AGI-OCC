@@ -1,0 +1,32 @@
+{
+ "oracle": {
+  "per_type": {
+   "rusher": 1.0,
+   "guard": -0.1,
+   "expander": -0.4,
+   "stealer": 1.0,
+   "ambusher": 1.0
+  },
+  "mean": 0.5
+ },
+ "belief": {
+  "per_type": {
+   "rusher": 1.0,
+   "guard": 0.0,
+   "expander": -0.7,
+   "stealer": 1.0,
+   "ambusher": 1.0
+  },
+  "mean": 0.45999999999999996
+ },
+ "uniform": {
+  "per_type": {
+   "rusher": 1.0,
+   "guard": -0.2,
+   "expander": -0.6,
+   "stealer": 1.0,
+   "ambusher": 1.0
+  },
+  "mean": 0.44000000000000006
+ }
+}

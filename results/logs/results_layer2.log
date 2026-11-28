@@ -1,0 +1,61 @@
+seed 0: train=13416 test=2723 snaps=120 (181s)
+  [dec seed0] ep20 mse=0.00395 oas=0.0000
+  [dec seed0] ep40 mse=0.00342 oas=0.0000
+  dec        gap_type=0.000 gap_type_c=0.000 test_mse=0.007 opp_ratio=0.000 opp_corr=nan terr_ratio=3.354 terr_false=0.496 drift_1=0.007 drift_2=0.010 drift_3=0.014 drift_4=0.017 drift_5=0.019 play_belief=-0.633
+  [cen seed0] ep20 mse=0.00387 oas=0.0000
+  [cen seed0] ep40 mse=0.00328 oas=0.0000
+  cen        gap_type=0.018 gap_type_c=0.213 test_mse=0.006 opp_ratio=0.311 opp_corr=0.086 terr_ratio=3.656 terr_false=0.570 drift_1=0.006 drift_2=0.010 drift_3=0.014 drift_4=0.017 drift_5=0.019 play_belief=-0.633 play_oracle=-0.600 play_uniform=-0.267
+  [cen_noterr seed0] ep20 mse=0.00400 oas=0.0000
+  [cen_noterr seed0] ep40 mse=0.00360 oas=0.0000
+  cen_noterr gap_type=0.090 gap_type_c=0.458 test_mse=0.005 opp_ratio=0.411 opp_corr=0.332 terr_ratio=0.000 terr_false=0.000 drift_1=0.005 drift_2=0.007 drift_3=0.009 drift_4=0.011 drift_5=0.012 play_belief=-0.267
+  [occ_multi seed0] ep20 mse=0.00503 oas=0.0002
+  [occ_multi seed0] ep40 mse=0.00496 oas=0.0000
+  occ_multi  gap_type=0.793 gap_type_c=1.056 test_mse=0.005 opp_ratio=0.272 opp_corr=0.068 terr_ratio=0.645 terr_false=0.088 drift_1=0.005 drift_2=0.007 drift_3=0.010 drift_4=0.011 drift_5=0.013 play_belief=-0.467
+  heuristics: rusher=+0.37 guard=-0.27 expander=+0.03 stealer=+0.33 ambusher=-0.20 BR_oracle=+0.90
+  (1109s)
+seed 1: train=13835 test=2713 snaps=120 (132s)
+  [dec seed1] ep20 mse=0.00460 oas=0.0000
+  [dec seed1] ep40 mse=0.00403 oas=0.0000
+  dec        gap_type=0.000 gap_type_c=0.000 test_mse=0.006 opp_ratio=0.000 opp_corr=nan terr_ratio=2.459 terr_false=0.498 drift_1=0.006 drift_2=0.009 drift_3=0.012 drift_4=0.015 drift_5=0.017 play_belief=-0.467
+  [cen seed1] ep20 mse=0.00439 oas=0.0000
+  [cen seed1] ep40 mse=0.00376 oas=0.0000
+  cen        gap_type=0.020 gap_type_c=0.180 test_mse=0.006 opp_ratio=0.337 opp_corr=0.269 terr_ratio=3.033 terr_false=0.538 drift_1=0.006 drift_2=0.010 drift_3=0.013 drift_4=0.016 drift_5=0.018 play_belief=-0.500 play_oracle=-0.433 play_uniform=-0.600
+  [cen_noterr seed1] ep20 mse=0.00448 oas=0.0000
+  [cen_noterr seed1] ep40 mse=0.00402 oas=0.0000
+  cen_noterr gap_type=0.061 gap_type_c=0.397 test_mse=0.004 opp_ratio=0.521 opp_corr=0.386 terr_ratio=0.000 terr_false=0.000 drift_1=0.004 drift_2=0.006 drift_3=0.008 drift_4=0.010 drift_5=0.011 play_belief=0.033
+  [occ_multi seed1] ep20 mse=0.00584 oas=0.0001
+  [occ_multi seed1] ep40 mse=0.00579 oas=0.0001
+  occ_multi  gap_type=0.799 gap_type_c=1.107 test_mse=0.005 opp_ratio=0.333 opp_corr=0.102 terr_ratio=0.436 terr_false=0.075 drift_1=0.005 drift_2=0.006 drift_3=0.008 drift_4=0.010 drift_5=0.011 play_belief=-0.333
+  heuristics: rusher=+0.47 guard=-0.20 expander=+0.03 stealer=+0.57 ambusher=-0.30 BR_oracle=+0.90
+  (961s)
+seed 2: train=13850 test=2572 snaps=120 (133s)
+  [dec seed2] ep20 mse=0.00401 oas=0.0000
+  [dec seed2] ep40 mse=0.00349 oas=0.0000
+  dec        gap_type=0.000 gap_type_c=0.000 test_mse=0.007 opp_ratio=0.000 opp_corr=nan terr_ratio=3.392 terr_false=0.546 drift_1=0.007 drift_2=0.011 drift_3=0.014 drift_4=0.017 drift_5=0.019 play_belief=-0.600
+  [cen seed2] ep20 mse=0.00382 oas=0.0000
+  [cen seed2] ep40 mse=0.00326 oas=0.0000
+  cen        gap_type=0.017 gap_type_c=0.172 test_mse=0.006 opp_ratio=0.362 opp_corr=0.237 terr_ratio=3.460 terr_false=0.509 drift_1=0.007 drift_2=0.010 drift_3=0.013 drift_4=0.016 drift_5=0.018 play_belief=-0.333 play_oracle=-0.400 play_uniform=-0.467
+  [cen_noterr seed2] ep20 mse=0.00396 oas=0.0000
+  [cen_noterr seed2] ep40 mse=0.00356 oas=0.0000
+  cen_noterr gap_type=0.067 gap_type_c=0.372 test_mse=0.005 opp_ratio=0.460 opp_corr=0.420 terr_ratio=0.000 terr_false=0.000 drift_1=0.005 drift_2=0.007 drift_3=0.009 drift_4=0.010 drift_5=0.012 play_belief=-0.433
+  [occ_multi seed2] ep20 mse=0.00534 oas=0.0001
+  [occ_multi seed2] ep40 mse=0.00525 oas=0.0000
+  occ_multi  gap_type=0.781 gap_type_c=1.046 test_mse=0.006 opp_ratio=0.327 opp_corr=0.150 terr_ratio=0.649 terr_false=0.089 drift_1=0.006 drift_2=0.007 drift_3=0.010 drift_4=0.011 drift_5=0.013 play_belief=-0.400
+  heuristics: rusher=+0.27 guard=-0.30 expander=-0.10 stealer=+0.60 ambusher=-0.33 BR_oracle=+0.67
+  (976s)
+
+=== mean ± std over seeds ===
+C:\Users\ROG\AGI-LAB-RES\experiments\run_layer2.py:60: RuntimeWarning: Mean of empty slice
+  summary[k] = {f: (float(np.nanmean([r[f] for r in rows])), float(np.nanstd([r[f] for r in rows]))) for f in fields}
+C:\Users\ROG\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:2015: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+dec            gap_type=0.000±0.000  gap_type_c=0.000±0.000  test_mse=0.006±0.000  opp_ratio=0.000±0.000  opp_corr=nan±nan  terr_ratio=3.068±0.431  terr_false=0.513±0.023  drift_1=0.007±0.000  drift_2=0.010±0.001  drift_3=0.013±0.001  drift_4=0.016±0.001  drift_5=0.018±0.001  play_belief=-0.567±0.072
+cen            gap_type=0.018±0.002  gap_type_c=0.188±0.018  test_mse=0.006±0.000  opp_ratio=0.337±0.021  opp_corr=0.197±0.080  terr_ratio=3.383±0.260  terr_false=0.539±0.025  drift_1=0.006±0.000  drift_2=0.010±0.000  drift_3=0.013±0.000  drift_4=0.016±0.000  drift_5=0.019±0.000  play_belief=-0.489±0.123  play_oracle=-0.478±0.087  play_uniform=-0.444±0.137
+cen_noterr     gap_type=0.072±0.012  gap_type_c=0.409±0.036  test_mse=0.005±0.000  opp_ratio=0.464±0.045  opp_corr=0.379±0.036  terr_ratio=0.000±0.000  terr_false=0.000±0.000  drift_1=0.005±0.000  drift_2=0.007±0.000  drift_3=0.008±0.000  drift_4=0.010±0.000  drift_5=0.012±0.000  play_belief=-0.222±0.193
+occ_multi      gap_type=0.791±0.007  gap_type_c=1.070±0.027  test_mse=0.005±0.000  opp_ratio=0.311±0.028  opp_corr=0.107±0.033  terr_ratio=0.576±0.100  terr_false=0.084±0.006  drift_1=0.005±0.000  drift_2=0.007±0.000  drift_3=0.009±0.001  drift_4=0.010±0.001  drift_5=0.013±0.001  play_belief=-0.400±0.054
+heur_rusher    play=0.367±0.082
+heur_guard     play=-0.256±0.042
+heur_expander  play=-0.011±0.063
+heur_stealer   play=0.500±0.119
+heur_ambusher  play=-0.278±0.057
+heur_BR_oracle play=0.822±0.110
