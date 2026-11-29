@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 2 · World Model 对局与反事实 Demo</title>
+<style>
+:root{
+  --bg:#fafaf8;--panel:#fff;--ink:#1f2328;--mute:#656d76;--line:#d8dce0;
+  --grass:#e4efd8;--mount:#8a9099;--cover:#c9b98a;--res:#f3d872;
+  --blue:#2f6fdb;--red:#d6453d;--ok:#1a7f4b;--bad:#c0392b;--acc:#2f6fdb;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14171a;--panel:#1d2126;--ink:#e6e8ea;--mute:#9aa3ab;--line:#33393f;
+  --grass:#2c3a27;--mount:#59606a;--cover:#6d6340;--res:#8c7a2b;
+  --blue:#6aa0ff;--red:#ff7b72;--ok:#4cc38a;--bad:#ff8c7f;--acc:#6aa0ff;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:14px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.tab{padding:8px 14px;border:0;background:none;color:var(--mute);font:inherit;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.row .lbl{color:var(--mute);font-size:13px;margin-right:2px}
+.chip{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip:disabled{opacity:.45;cursor:default}
+.grid2{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+svg text{font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv b{color:var(--mute);font-weight:500}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar>div{height:100%;background:var(--acc)}
+.beliefrow{display:grid;grid-template-columns:70px 1fr 40px;gap:8px;align-items:center;font-size:12px;margin:3px 0}
+.win{font-weight:600}
+.win.p{color:var(--ok)}.win.n{color:var(--bad)}
+input[type=range]{width:100%}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.cfgrid{display:grid;gap:10px}
+.opt{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--panel)}
+.opt h4{margin:0 0 6px;font-size:13px}
+.trio{display:flex;flex-wrap:wrap;gap:12px}
+.trio figure{margin:0;text-align:center;font-size:12px;color:var(--mute)}
+.err{font-size:12px;margin-top:2px}
+.good{color:var(--ok)}.badc{color:var(--bad)}
+.cap{font-size:13px;color:var(--mute);margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Layer 2 · World Model 对局与反事实 Demo</h1>
+  <p class="sub">8×8 · 2v2 · 地形 + 资源点 + 5 种隐藏对手。所有内容为预录（seed <span id="seed"></span>），由 <code>experiments/export_demo.py</code> 生成。蓝方 = 我方（规划器），红方 = 隐藏类型对手。</p>
+  <div class="tabs">
+    <button class="tab on" data-t="play">对局回放</button>
+    <button class="tab" data-t="cf">反事实对比</button>
+  </div>
+
+  <section id="play">
+    <div class="card">
+      <div class="row"><span class="lbl">对手类型</span><span id="oppchips"></span></div>
+      <div class="row"><span class="lbl">我方策略</span><span id="egochips"></span></div>
+      <div class="grid2">
+        <div>
+          <svg id="board" width="456" height="456" viewBox="0 0 456 456"></svg>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div>
+          <div class="row">
+            <button class="chip" id="prev">◀</button>
+            <button class="chip" id="playbtn">▶ 播放</button>
+            <button class="chip" id="next">▶|</button>
+            <span id="tlabel" style="font-size:13px;color:var(--mute)"></span>
+          </div>
+          <input type="range" id="slider" min="0" max="0" value="0">
+          <div class="kv" style="margin-top:12px">
+            <b>回合</b><span id="turn"></span>
+            <b>占点分数</b><span id="score"></span>
+            <b>本回合动作</b><span id="acts"></span>
+            <b>血量</b><span id="hp"></span>
+            <b>结果</b><span id="result"></span>
+          </div>
+          <div id="beliefbox" style="margin-top:12px">
+            <div style="font-size:13px;color:var(--mute);margin-bottom:4px">规划器对"对手类型"的后验信念</div>
+            <div id="beliefs"></div>
+          </div>
+          <p class="note" id="playnote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cf" hidden>
+    <div class="card">
+      <div class="row">
+        <button class="chip" id="cprev">◀ 上一个</button>
+        <span id="cidx" style="font-size:13px"></span>
+        <button class="chip" id="cnext">下一个 ▶</button>
+      </div>
+      <p class="note" style="margin-top:0">同一局面、同一我方动作，只改变对手动作（对应不同对手类型），看下一状态：真实 vs 两个 world model 的预测。预测值为连续数，位置按实际数值绘制（虚线圈），血量保留一位小数。</p>
+      <div class="grid2">
+        <div>
+          <svg id="cfboard" width="344" height="344" viewBox="0 0 344 344"></svg>
+          <div class="kv" style="margin-top:8px" id="cfinfo"></div>
+        </div>
+        <div class="cfgrid" id="cfopts"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="data.js"></script>
+<script>
+const D = window.DEMO;
+document.getElementById('seed').textContent = D.seed;
+const NAMES = {rusher:'rusher 冲锋', guard:'guard 守点', expander:'expander 扩张', stealer:'stealer 抢点', ambusher:'ambusher 掩体伏击'};
+const ACT = ['停','上','下','右','左'];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, text){
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+/* ---------- board drawing ---------- */
+function drawBoard(svg, terr, fr, S, opts={}){
+  svg.innerHTML = '';
+  const tc = [css('--grass'), css('--mount'), css('--cover'), css('--res')];
+  const ownMap = {}; (fr.own||[]).forEach(([c,v])=>ownMap[c]=v);
+  for (let c=0;c<64;c++){
+    const r=Math.floor(c/8), k=c%8, x=k*S, y=r*S;
+    el('rect',{x,y,width:S,height:S,fill:tc[terr[c]],stroke:css('--line'),'stroke-width':1},svg);
+    if (terr[c]===1) el('path',{d:`M${x+S*.2} ${y+S*.75} L${x+S*.5} ${y+S*.25} L${x+S*.8} ${y+S*.75} Z`,fill:css('--bg'),opacity:.45},svg);
+    if (terr[c]===2) el('path',{d:`M${x+S*.3} ${y+S*.3} h${S*.4} v${S*.2} q0 ${S*.22} ${-S*.2} ${S*.3} q${-S*.2} ${-S*.08} ${-S*.2} ${-S*.3} Z`,fill:'none',stroke:css('--ink'),'stroke-width':1.2,opacity:.5},svg);
+    if (terr[c]===3){
+      const col = ownMap[c]===1?css('--blue'):ownMap[c]===-1?css('--red'):css('--mute');
+      el('text',{x:x+S/2,y:y+S/2+S*.14,'text-anchor':'middle','font-size':S*.5,fill:col},svg,'★');
+      if (ownMap[c]) el('rect',{x:x+2,y:y+2,width:S-4,height:S-4,fill:'none',stroke:col,'stroke-width':2.5},svg);
+    }
+  }
+  fr.u.forEach((u,i)=>{
+    const [r,c,hp]=u, blue=i<2;
+    const dead = hp<0.5, col = blue?css('--blue'):css('--red');
+    const cx=c*S+S/2, cy=r*S+S/2;
+    const g=el('g',{opacity:dead?.25:1},svg);
+    el('circle',{cx,cy,r:S*.32,fill:col,stroke:opts.pred?css('--ink'):'#fff','stroke-width':opts.pred?1.5:1.5,'stroke-dasharray':opts.pred?'3 2':'0'},g);
+    el('text',{x:cx,y:cy+S*.13,'text-anchor':'middle','font-size':S*.34,fill:'#fff','font-weight':700},g,String(i%2+1));
+    const hpTxt = opts.pred ? hp.toFixed(1) : String(Math.round(hp));
+    el('text',{x:cx,y:cy+S*.5-1,'text-anchor':'middle','font-size':Math.max(9,S*.24),fill:css('--ink'),'font-weight':600},g,hpTxt);
+  });
+}
+
+/* ---------- play tab ---------- */
+let gi=0, run='heur', ti=0, timer=null;
+const RUNS=['heur','sim','wm','wm_occ'];
+function buildChips(){
+  const oc=document.getElementById('oppchips'); oc.innerHTML='';
+  D.games.forEach((g,i)=>{ const b=document.createElement('button'); b.className='chip'+(i===gi?' on':''); b.textContent=NAMES[g.opp_type]; b.onclick=()=>{gi=i;ti=0;stop();buildChips();render();}; oc.appendChild(b); });
+  const ec=document.getElementById('egochips'); ec.innerHTML='';
+  RUNS.forEach(k=>{ const r=D.games[gi].runs[k]; const b=document.createElement('button'); b.className='chip'+(k===run?' on':''); b.textContent=r.name; b.onclick=()=>{run=k;ti=0;stop();buildChips();render();}; ec.appendChild(b); });
+}
+function stop(){ if(timer){clearInterval(timer);timer=null;} document.getElementById('playbtn').textContent='▶ 播放'; }
+function render(){
+  const g=D.games[gi], r=g.runs[run], n=r.frames.length-1;
+  ti=Math.max(0,Math.min(n,ti));
+  const sl=document.getElementById('slider'); sl.max=n; sl.value=ti;
+  drawBoard(document.getElementById('board'), g.terr, r.frames[ti], 57);
+  const f=r.frames[ti];
+  document.getElementById('tlabel').textContent=`第 ${ti} / ${n} 回合`;
+  document.getElementById('turn').textContent=`${ti} / ${n}`;
+  document.getElementById('score').innerHTML=`<span style="color:var(--blue)">蓝 ${f.score[0]}</span> : <span style="color:var(--red)">红 ${f.score[1]}</span>`;
+  if (ti===0){ document.getElementById('acts').textContent='—'; }
+  else { const t=r.turns[ti-1]; const fm=a=>`${ACT[a[0]]}/${ACT[a[1]]}`;
+    document.getElementById('acts').innerHTML=`<span style="color:var(--blue)">蓝 ${fm(t.ego)}</span>　<span style="color:var(--red)">红 ${fm(t.opp)}</span>`; }
+  document.getElementById('hp').innerHTML=`<span style="color:var(--blue)">${Math.round(f.u[0][2])}+${Math.round(f.u[1][2])}</span> vs <span style="color:var(--red)">${Math.round(f.u[2][2])}+${Math.round(f.u[3][2])}</span>`;
+  const rs=document.getElementById('result');
+  if (ti===n){ const w=r.winner; rs.innerHTML=`<span class="win ${w>0?'p':w<0?'n':''}">${w>0?'蓝方胜':w<0?'红方胜':'平局'}</span>`; } else rs.textContent='进行中';
+  const bb=document.getElementById('beliefbox'), bs=document.getElementById('beliefs');
+  const hasB = ti>0 && r.turns[ti-1].belief;
+  bb.hidden = run==='heur';
+  bs.innerHTML='';
+  if (run!=='heur'){
+    const b = ti>0 && r.turns[ti-1].belief ? r.turns[ti-1].belief : [.2,.2,.2,.2,.2];
+    D.types.forEach((t,i)=>{ const d=document.createElement('div'); d.className='beliefrow';
+      d.innerHTML=`<span>${t}${t===g.opp_type?' ✓':''}</span><div class="bar"><div style="width:${b[i]*100}%;${t===g.opp_type?'background:var(--ok)':''}"></div></div><span>${(b[i]*100).toFixed(0)}%</span>`; bs.appendChild(d); });
+  }
+  document.getElementById('playnote').textContent = run==='heur' ? '启发式最优应对：针对该对手类型事先选好的固定策略（来自平衡搜索），不使用 world model。'
+    : run==='sim' ? '用真实模拟器做 CEM 规划（H=4）。这是"规划器本身"的上界：如果它赢而 world model 输，差距来自预测质量。'
+    : '用 world model 做 CEM 规划（H=4），对手类型由贝叶斯信念逐步推断。';
+}
+document.getElementById('legend').innerHTML = `<span><i style="background:var(--grass)"></i>草地</span><span><i style="background:var(--mount)"></i>山（不可通行）</span><span><i style="background:var(--cover)"></i>掩体（受伤减半）</span><span><i style="background:var(--res)"></i>★ 资源点（独占才得分）</span><span style="color:var(--blue)">● 蓝 1/2 号</span><span style="color:var(--red)">● 红 1/2 号</span>`;
+document.getElementById('slider').oninput=e=>{ti=+e.target.value;stop();render();};
+document.getElementById('prev').onclick=()=>{ti--;stop();render();};
+document.getElementById('next').onclick=()=>{ti++;stop();render();};
+document.getElementById('playbtn').onclick=()=>{
+  if(timer){stop();return;}
+  const n=D.games[gi].runs[run].frames.length-1; if(ti>=n) ti=0;
+  document.getElementById('playbtn').textContent='❚❚ 暂停';
+  timer=setInterval(()=>{ if(ti>=n){stop();return;} ti++; render(); },550);
+};
+
+/* ---------- counterfactual tab ---------- */
+let ci=0;
+function unitErr(a,b){ // total unit-position + hp discrepancy
+  let pe=0, he=0;
+  for(let i=0;i<4;i++){ pe+=Math.hypot(a.u[i][0]-b.u[i][0],a.u[i][1]-b.u[i][1]); he+=Math.abs(a.u[i][2]-b.u[i][2]); }
+  return {pe,he};
+}
+function renderCF(){
+  const c=D.cf[ci];
+  document.getElementById('cidx').textContent=`案例 ${ci+1} / ${D.cf.length}（第 ${c.turn} 回合，真实对手类型：${c.true_type}）`;
+  drawBoard(document.getElementById('cfboard'), c.terr, c.state, 43);
+  document.getElementById('cfinfo').innerHTML=
+    `<b>我方动作</b><span>蓝1 ${ACT[c.ego[0]]} / 蓝2 ${ACT[c.ego[1]]}</span>`+
+    `<b>预测响应比</b><span>cen <b style="color:var(--ink)">${c.ratio.cen}</b>　OAS <b style="color:var(--ink)">${c.ratio.occ}</b></span>`;
+  const box=document.getElementById('cfopts'); box.innerHTML='';
+  c.options.forEach(o=>{
+    const d=document.createElement('div'); d.className='opt';
+    d.innerHTML=`<h4>对手动作 红1 ${ACT[o.opp[0]]} / 红2 ${ACT[o.opp[1]]}　<span style="color:var(--mute);font-weight:400">（${o.types.join('、')} 会这样做）</span></h4>`;
+    const t=document.createElement('div'); t.className='trio'; d.appendChild(t);
+    [['true','真实'],['cen','cen 预测'],['occ','OAS 预测']].forEach(([k,lab])=>{
+      const f=document.createElement('figure'); const s=el('svg',{width:208,height:208,viewBox:'0 0 208 208'}); f.appendChild(s);
+      drawBoard(s,c.terr,o[k],26,{pred:k!=='true'});
+      const cap=document.createElement('div'); cap.textContent=lab;
+      if(k!=='true'){ const e=unitErr(o[k],o.true); const ec=document.createElement('div'); ec.className='err '+(e.he<3?'good':'badc'); ec.textContent=`血量误差 ${e.he.toFixed(1)}　位置误差 ${e.pe.toFixed(1)}`; cap.appendChild(ec); }
+      f.appendChild(cap); t.appendChild(f);
+    });
+    box.appendChild(d);
+  });
+}
+document.getElementById('cprev').onclick=()=>{ci=(ci-1+D.cf.length)%D.cf.length;renderCF();};
+document.getElementById('cnext').onclick=()=>{ci=(ci+1)%D.cf.length;renderCF();};
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  document.getElementById('play').hidden=b.dataset.t!=='play';
+  document.getElementById('cf').hidden=b.dataset.t!=='cf';
+  stop(); if(b.dataset.t==='cf') renderCF(); else render();
+});
+buildChips(); render();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+train data 20293 (242s)
+  [cen seed0] ep20 mse=0.00374 oas=0.0000
+  [cen seed0] ep40 mse=0.00318 oas=0.0000
+  [occ_multi seed0] ep20 mse=0.00542 oas=0.0001
+  [occ_multi seed0] ep40 mse=0.00520 oas=0.0001
+models trained (332s)
+game rusher: heur=+1 sim=+1 wm=+1 wm_occ=+1 (345s)
+game guard: heur=+1 sim=-1 wm=-1 wm_occ=-1 (367s)
+game expander: heur=+1 sim=+1 wm=-1 wm_occ=-1 (388s)
+game stealer: heur=+1 sim=+1 wm=-1 wm_occ=-1 (398s)
+game ambusher: heur=+1 sim=+1 wm=-1 wm_occ=+1 (418s)
+14 counterfactual cases; mean ratio {'cen': 0.29, 'occ': 0.26}
+wrote demo/data.js (116 KB, 425s)
